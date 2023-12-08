@@ -88,3 +88,11 @@ func NewUser1(publicKey solana.PublicKey, signature solana.Signature) UserProfil
 		Name:      publicKey.Short(4),
 	}
 }
+
+func NewTempUser(publicKey solana.PublicKey, nonce string) UserProfile {
+	return UserProfile{
+		PublicKey: publicKey,		
+		Name:      publicKey.Short(4),
+		Nonce:		nonce,
+	}
+}

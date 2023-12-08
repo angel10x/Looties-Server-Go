@@ -13,7 +13,7 @@ type UserProfile struct {
 	PublicKey solana.PublicKey `json:"publicKey" bson:"publicKey"`
 	Signature solana.Signature `json:"signature" bson:"signature"`
 	Name      string           `json:"name" bson:"name"`
-
+	Nonce		string			`json:"nonce" bson:"nonce"`
 	Stats Stats `json:"stats,omitempty" bson:"stats"`
 }
 

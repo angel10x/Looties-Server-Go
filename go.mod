@@ -5,6 +5,7 @@ go 1.18
 require (
 	github.com/bogdanfinn/fhttp v0.5.9
 	github.com/bogdanfinn/tls-client v0.9.0
+	github.com/dgrijalva/jwt-go v3.2.0+incompatible
 	github.com/disgoorg/disgo v0.14.1
 	github.com/gagliardetto/solana-go v1.8.1
 	github.com/go-redis/redis/v8 v8.11.5
