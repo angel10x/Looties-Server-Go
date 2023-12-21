@@ -25,6 +25,7 @@ func init() {
 }
 
 func main() {
+
 	app := fiber.New(fiber.Config{
 		ReadTimeout:  time.Second * 5,
 		WriteTimeout: time.Second * 5,

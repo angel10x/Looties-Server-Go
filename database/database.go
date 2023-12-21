@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -25,15 +24,15 @@ var (
 // kHzJSq5F9WfEVHXI+YT4N5E4nDC9WXje1aU/X0UForBL5MFdSHhudkmZr4sK00aldSS9Fxkj5/gY3g5S2kHPrg==
 
 func ConnectDatabases() {
+	fmt.Println("Connecting to DB...")
 	serverAPIOptions := options.ServerAPI(options.ServerAPIVersion1)
-	clientOptions := options.Client().
-		ApplyURI(env.GetDatabaseURL()).
-		SetServerAPIOptions(serverAPIOptions)
+	clientOptions := options.Client().ApplyURI(env.GetDatabaseURL()).SetServerAPIOptions(serverAPIOptions)
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	client, err := mongo.Connect(ctx, clientOptions)
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println("Connecting to DB error: ")
+		panic(err)
 	}
 
 	MDB = client.Database("home")
@@ -42,6 +41,8 @@ func ConnectDatabases() {
 		Addr:     "127.0.0.1:6379",
 		Password: "",
 	})
+
+	fmt.Println("Database connected")
 }
 
 func GetUser(publicKey solana.PublicKey) (UserProfile, error) {
@@ -91,8 +92,8 @@ func NewUser1(publicKey solana.PublicKey, signature solana.Signature) UserProfil
 
 func NewTempUser(publicKey solana.PublicKey, nonce string) UserProfile {
 	return UserProfile{
-		PublicKey: publicKey,		
+		PublicKey: publicKey,
 		Name:      publicKey.Short(4),
-		Nonce:		nonce,
+		Nonce:     nonce,
 	}
 }

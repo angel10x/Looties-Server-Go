@@ -13,8 +13,8 @@ type UserProfile struct {
 	PublicKey solana.PublicKey `json:"publicKey" bson:"publicKey"`
 	Signature solana.Signature `json:"signature" bson:"signature"`
 	Name      string           `json:"name" bson:"name"`
-	Nonce		string			`json:"nonce" bson:"nonce"`
-	Stats Stats `json:"stats,omitempty" bson:"stats"`
+	Nonce     string           `json:"nonce" bson:"nonce"`
+	Stats     Stats            `json:"stats,omitempty" bson:"stats"`
 }
 
 type Stats struct {
@@ -30,6 +30,7 @@ type Level struct {
 	XP     uint64 `json:"xp" bson:"xp"`
 	Needed uint64 `json:"needed" bson:"needed"`
 }
+
 type Box struct {
 	Id        string           `json:"id" bson:"_id,omitempty"`
 	PublicKey solana.PublicKey `json:"publicKey" bson:"publicKey"`

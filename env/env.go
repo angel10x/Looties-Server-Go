@@ -8,8 +8,10 @@ import (
 )
 
 var (
-	environment = "devnet"
-	databaseurl string
+	environment     = "devnet"
+	databaseurl     string
+	programId       string
+	globalAuthority string
 )
 
 func init() {
@@ -21,6 +23,14 @@ func init() {
 	databaseurl = os.Getenv("DATABASE_URL")
 	if databaseurl == "" {
 		panic(errors.New("databaseurl is nil"))
+	}
+	programId = os.Getenv("PROGRAM_ID")
+	if programId == "" {
+		panic(errors.New("ProgramID is nil"))
+	}
+	globalAuthority = os.Getenv("GLOBAL_AUTHORITY_SEED")
+	if globalAuthority == "" {
+		panic(errors.New("globalAuthority is nil"))
 	}
 }
 
@@ -34,6 +44,14 @@ func Get() string {
 
 func GetDatabaseURL() string {
 	return databaseurl
+}
+
+func GetProgramId() string {
+	return programId
+}
+
+func getSeed() string {
+	return globalAuthority
 }
 
 func GetPort() string {
