@@ -61,3 +61,31 @@ func HandleProfileGET(c *fiber.Ctx) error {
 
 	return c.Status(fiber.StatusOK).JSON(user)
 }
+func HandleProfileImageSET(c *fiber.Ctx) error {
+	publicKey, err := solana.PublicKeyFromBase58(c.Params("+"))
+	if err != nil {
+		return JSONError(c, fiber.StatusBadRequest, err)
+	}
+
+	body := new(ProfileBody)
+	err = c.BodyParser(body)
+	if err != nil {
+		fmt.Println(err)
+		return JSONError(c, fiber.StatusBadRequest, err)
+	}
+
+	if body.Image == "" {
+		return JSONError(c, fiber.StatusBadRequest, errors.New("invalid image"))
+	}
+
+	if err := database.UpdateOne(
+		"users",
+		bson.M{"publicKey": publicKey},
+		bson.M{"$set": bson.M{"image": body.Image}},
+		false,
+	); err != nil {
+		return JSONError(c, fiber.StatusBadRequest, err)
+	}
+
+	return c.Status(fiber.StatusOK).JSON(body.Image)
+}

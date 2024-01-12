@@ -1,6 +1,8 @@
 package database
 
 import (
+	"time"
+
 	"github.com/gagliardetto/solana-go"
 )
 
@@ -15,14 +17,15 @@ type UserProfile struct {
 	Name      string           `json:"name" bson:"name"`
 	Nonce     string           `json:"nonce" bson:"nonce"`
 	Stats     Stats            `json:"stats,omitempty" bson:"stats"`
+	Image     string           `json:"image" bson:"image"`
 }
 
 type Stats struct {
-	GameWon      int `json:"gameWon"`
-	GameLost     int `json:"gameLost"`
-	GamePlayed   int `json:"gamePlayed"`
-	TotalWagered int `json:"totalWagered"`
-	TotalWon     int `json:"totalWon"`
+	GameWon      uint64 `json:"gameWon"`
+	GameLost     uint64 `json:"gameLost"`
+	GamePlayed   uint64 `json:"gamePlayed"`
+	TotalWagered uint64 `json:"totalWagered"`
+	TotalWon     uint64 `json:"totalWon"`
 }
 
 type Level struct {
@@ -36,4 +39,11 @@ type Box struct {
 	PublicKey solana.PublicKey `json:"publicKey" bson:"publicKey"`
 	CDN       string           `json:"cdn"`
 	Prizes    []interface{}
+}
+
+type TransactionHistory struct {
+	Transaction string           `json:"transaction" bson:"transaction"`
+	Wallet      solana.PublicKey `json:"wallet" bson:"wallet"`
+	DateTime    time.Time        `json:"data" bson: "data"`
+	Reward      uint64           `json:"reward" bson:"reward"`
 }

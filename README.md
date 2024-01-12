@@ -30,25 +30,17 @@ This project is a Golang-based backend server that handles user authentication, 
    ```bash
    git clone https://github.com/your-username/backend.git
    cd backend
-   ```
-
 2. Install dependencies:
-   ```bash
+    ```bash
    go mod download
-   ```
-3. Build the project:
-   ```bash
+3. Build the project:   
+    ```bash
    go build
-   ```
-4. Run the executable:
-   ```
+4. Run the executable:   
+    ```
    ./backend
-   ```
-
 ## Usage
-
 To use this project, follow these steps:
-
 - Customize configuration files if needed.
 - Run the executable.
 - Access the provided API endpoints for user authentication and profile management.
@@ -64,7 +56,6 @@ Endpoint: `POST /api/user/signup/:publicKey`
 - **Description:** Registers a new user with the provided public key.
 
 - **Request:**
-
   - **Method:** POST
   - **URL:** `/api/user/signup/:publicKey`
   - **Parameters:**
@@ -95,7 +86,6 @@ Endpoint: `POST /api/user/signin/:publicKey`
 - **Description:** Logs in a user with the provided public key and signature.
 
 - **Request:**
-
   - **Method:** POST
   - **URL:** `/api/user/signin/:publicKey`
   - **Parameters:**
@@ -124,7 +114,6 @@ Endpoint: `POST /api/user/signin/:publicKey`
         "message": "Error message"
       }
       ```
-
 #### Update Box Database From Smart Contract
 
 Endpoint: `POST /api/user/fetchAllBox`
@@ -132,9 +121,9 @@ Endpoint: `POST /api/user/fetchAllBox`
 - **Description:** Logs in a user with the provided public key and signature.
 
 - **Request:**
-
   - **Method:** POST
   - **URL:** `/api/user/fetchAllBox`
+
 
 - **Response:**
   - **Success:**
@@ -153,7 +142,6 @@ Endpoint: `POST /api/user/fetchAllBox`
         "message": "Error message"
       }
       ```
-
 #### Get All Boxes
 
 Endpoint: `POST /api/user/getAllBox`
@@ -161,20 +149,18 @@ Endpoint: `POST /api/user/getAllBox`
 - **Description:** Logs in a user with the provided public key and signature.
 
 - **Request:**
-
   - **Method:** POST
   - **URL:** `/api/user/getAllBox`
 
+
 - **Response:**
   - **Success:**
-
     - **Status Code:** 200 OK
     - **Body:**
-
       ```json
       [
         {
-            // Box Info
+            // Box Info        
             ...
             "name": "Box Name",
             "description": "Box description",
@@ -183,7 +169,7 @@ Endpoint: `POST /api/user/getAllBox`
             ...
         },
         {
-            // Box Info
+            // Box Info        
             ...
             "name": "Box Name",
             "description": "Box description",
@@ -191,10 +177,9 @@ Endpoint: `POST /api/user/getAllBox`
             "priceInSol": SolPrice,
             ...
         },
-      ]
-
+      ]      
+    
       ```
-
   - **Error:**
     - **Status Code:** 4xx or 5xx
     - **Body:**
@@ -204,12 +189,12 @@ Endpoint: `POST /api/user/getAllBox`
       }
       ```
 
+      
 ### WebSocket (if applicable)
 
 Describe any WebSocket-related functionality and endpoints.
 
 ## Dependencies
-
 - Fiber: Fast and expressive web framework for Go.
 - Solana Go: Go library for interacting with the Solana blockchain.
 - MongoDB Driver: MongoDB driver for Go.
@@ -217,5 +202,4 @@ Describe any WebSocket-related functionality and endpoints.
 - JWT Go: Go implementation of JSON Web Tokens.
 
 ## License
-
 This project is licensed under the MIT License.
