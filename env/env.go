@@ -3,12 +3,14 @@ package env
 import (
 	"errors"
 	"os"
+	"strconv"
 
 	"github.com/joho/godotenv"
 )
 
 var (
 	environment     = "devnet"
+	port 			int
 	databaseurl     string
 	programId       string
 	globalAuthority string
@@ -20,6 +22,10 @@ func init() {
 		panic(err)
 	}
 
+	port, err = strconv.Atoi(os.Getenv("PORT"))
+	if err != nil {
+		panic(err)
+	}
 	databaseurl = os.Getenv("DATABASE_URL")
 	if databaseurl == "" {
 		panic(errors.New("databaseurl is nil"))
@@ -57,7 +63,7 @@ func getSeed() string {
 func GetPort() string {
 	switch environment {
 	case "mainnet-beta":
-		return ":4242"
+		return ":8080"
 	case "devnet":
 		return ":4343"
 	default:
@@ -65,6 +71,6 @@ func GetPort() string {
 	}
 }
 
-func GetHomePagePort() string {
-	return ":4040"
+func GetHomePagePort() int {
+	return port
 }

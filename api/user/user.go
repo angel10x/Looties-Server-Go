@@ -94,37 +94,45 @@ func HandleUserLogin(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(fiber.Map{"token": token})
 
 }
+
 func HandleUserRegister(c *fiber.Ctx) error {
 	publicKey, err := solana.PublicKeyFromBase58(c.Params("+"))
 	if err != nil {
 		return JSONError(c, fiber.StatusBadRequest, err)
 	}
+
 	nonce := generateNonce()
+	fmt.Println("new nonce", nonce)
+
 	user := database.NewTempUser(publicKey, nonce)
-	if err := database.FindOne(
+	err = database.FindOne(
 		"users",
 		bson.M{"publicKey": publicKey},
 		&user,
-	); err != nil {
-		database.InsertOne("users", user)
+	)
+	if err != nil {
+		if err != mongo.ErrNoDocuments {
+			return JSONError(c, fiber.StatusInternalServerError, err)
+		}
+		if err := database.InsertOne("users", user); err != nil {
+			return JSONError(c, fiber.StatusInternalServerError, err)
+		}
 	} else {
-
-		update := bson.M{"$set": bson.M{
-			"publicKey": user.PublicKey,
-			"nonce":     nonce,
-			// Add other fields to update here
-		}}
-		if err := database.UpdateOne(
-			"users",
-			bson.M{"publicKey": publicKey},
-			update,
-			true,
-		); err != nil {
-
+		update := bson.M{
+			"$set": bson.M{
+				"publicKey": user.PublicKey,
+				"nonce":     nonce,
+				// Add other fields to update here
+			},
+		}
+		if err := database.UpdateOne("users", bson.M{"publicKey": publicKey}, update, true); err != nil {
+			return JSONError(c, fiber.StatusInternalServerError, err)
 		}
 	}
+
 	return c.Status(fiber.StatusOK).JSON(nonce)
 }
+
 
 func JSONError(c *fiber.Ctx, status int, err error) error {
 	return c.Status(status).JSON(fiber.Map{

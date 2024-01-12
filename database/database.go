@@ -25,10 +25,14 @@ var (
 
 func ConnectDatabases() {
 	fmt.Println("Connecting to DB...")
+
 	serverAPIOptions := options.ServerAPI(options.ServerAPIVersion1)
+	
 	clientOptions := options.Client().ApplyURI(env.GetDatabaseURL()).SetServerAPIOptions(serverAPIOptions)
+	
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
+	
 	client, err := mongo.Connect(ctx, clientOptions)
 	if err != nil {
 		fmt.Println("Connecting to DB error: ")
