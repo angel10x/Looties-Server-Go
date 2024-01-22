@@ -114,6 +114,75 @@ Endpoint: `POST /api/user/signin/:publicKey`
         "message": "Error message"
       }
       ```
+#### Change Profile Name
+
+Endpoint: `POST /api/user/name/change/:publicKey`
+- **Description:** Set the name for a user's profile identified by their public key.
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/user/name/change/:publicKey`
+  - **Parameters:**
+    - `publicKey` (Path Parameter): The public key of the user.
+  - **Body:**
+    ```json
+    {
+      "name": "NewName"
+    }
+    ```
+
+- **Response:**
+  - **Success:**
+    - **Status Code:** 200 OK
+    - **Body:**
+      ```json
+      {
+        "NewName"
+      }
+      ```
+  - **Error:**
+    - **Status Code:** 4xx or 5xx
+    - **Body:**
+      ```json
+      {
+        "message": "Error message"
+      }
+      ```
+#### Change Profile Image
+
+Endpoint: `POST /api/user/image/change/:publicKey`
+- **Description:** Set the name for a user's profile identified by their public key.
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/user/image/change/:publicKey`
+  - **Parameters:**
+    - `publicKey` (Path Parameter): The public key of the user.
+  - **Body:**
+    ```json
+    {
+      "image": "ImageURL"
+    }
+    ```
+
+- **Response:**
+  - **Success:**
+    - **Status Code:** 200 OK
+    - **Body:**
+      ```json
+      {
+        "ImageURL"
+      }
+      ```
+  - **Error:**
+    - **Status Code:** 4xx or 5xx
+    - **Body:**
+      ```json
+      {
+        "message": "Error message"
+      }
+      ```
+
 #### Update Box Database From Smart Contract
 
 Endpoint: `POST /api/user/fetchAllBox`
@@ -188,9 +257,88 @@ Endpoint: `POST /api/user/getAllBox`
         "message": "Error message"
       }
       ```
+#### Open Box
 
-      
-### WebSocket (if applicable)
+Endpoint: `POST /api/user/openBox`
+
+- **Description:** Opens a box for the user and publish open box data.
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/user/openBox`
+  - **Body:**
+    ```json
+    {
+      "box": "BoxAddress",
+      "reward": "RewardType"
+    }
+    ```
+
+- **Response:**
+  - **Success:**
+    - **Status Code:** 200 OK
+    - **Body:**
+      ```json
+      {
+        "message": "Successfully Published"
+      }
+      ```
+  - **Error:**
+    - **Status Code:** 4xx or 5xx
+    - **Body:**
+      ```json
+      {
+        "message": "Error message"
+      }
+      ```
+#### Save Transaction
+Endpoint: `POST /api/user/saveTransaction`
+- **Description:** Allows users to save transaction history. This is typically used to record information about a specific transaction, including details such as the transaction ID, associated wallet, date and time, and the rewarded amount.
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/user/saveTransaction`
+  - **Body:**
+    ```json
+    {
+      "transaction": "TransactionID",
+      "wallet": "WalletAddress",
+      "dateTime": "TransactionDateTime",
+      "reward": 100
+    }
+    ```
+
+- **Response:**
+  - **Success:**
+    - **Status Code:** 200 OK
+    - **Body:**
+      ```json
+      {
+        "message": "Transaction saved successfully"
+      }
+      ```
+  - **Error:**
+    - **Status Code:** 4xx or 5xx
+    - **Body:**
+      ```json
+      {
+        "message": "Error message"
+      }
+      ```
+- **Note:** The endpoint checks for existing transactions with the same ID and returns a conflict error (409) if found. You can choose to update existing transactions or handle this case according to your requirements.
+# WebSocket
+
+### Chat WebSocket
+
+**Endpoint:** `GET /api/user/ws/chat`
+
+- **Description:** Establishes a WebSocket connection for real-time chat.
+
+### Online Players WebSocket
+
+**Endpoint:** `GET /api/user/ws/stats`
+
+- **Description:** Establishes a WebSocket connection to get online players' statistics.
 
 Describe any WebSocket-related functionality and endpoints.
 
